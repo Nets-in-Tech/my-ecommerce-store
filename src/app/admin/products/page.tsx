@@ -132,7 +132,7 @@ export default function AdminProductsPage() {
                   required
                   value={form.name}
                   onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border border-black/10 bg-white/90 px-4 py-2.5 text-sm outline-none ring-0 transition focus:border-black/20 focus:ring-2 focus:ring-black/5"
+                  className="text-black/60 mt-1 w-full rounded-xl border border-black/10 bg-white/90 px-4 py-2.5 text-sm outline-none ring-0 transition focus:border-black/20 focus:ring-2 focus:ring-black/5"
                   placeholder="e.g., Classic Sneakers"
                 />
               </label>
@@ -146,7 +146,7 @@ export default function AdminProductsPage() {
                   min="0"
                   value={form.price}
                   onChange={(e) => setForm((p) => ({ ...p, price: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border border-black/10 bg-white/90 px-4 py-2.5 text-sm outline-none ring-0 transition focus:border-black/20 focus:ring-2 focus:ring-black/5"
+                  className="text-black/60 mt-1 w-full rounded-xl border border-black/10 bg-white/90 px-4 py-2.5 text-sm outline-none ring-0 transition focus:border-black/20 focus:ring-2 focus:ring-black/5"
                   placeholder="e.g., 59.99"
                 />
               </label>
@@ -159,7 +159,7 @@ export default function AdminProductsPage() {
                 rows={5}
                 value={form.description}
                 onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
-                className="mt-1 w-full resize-none rounded-xl border border-black/10 bg-white/90 px-4 py-2.5 text-sm outline-none ring-0 transition focus:border-black/20 focus:ring-2 focus:ring-black/5"
+                className="text-black/60 mt-1 w-full resize-none rounded-xl border border-black/10 bg-white/90 px-4 py-2.5 text-sm outline-none ring-0 transition focus:border-black/20 focus:ring-2 focus:ring-black/5"
                 placeholder="Write a compelling product description (min 10 chars)."
               />
             </label>
@@ -174,7 +174,7 @@ export default function AdminProductsPage() {
                   min="0"
                   value={form.stock}
                   onChange={(e) => setForm((p) => ({ ...p, stock: e.target.value }))}
-                  className="mt-1 w-full rounded-xl border border-black/10 bg-white/90 px-4 py-2.5 text-sm outline-none ring-0 transition focus:border-black/20 focus:ring-2 focus:ring-black/5"
+                  className="text-black/60 mt-1 w-full rounded-xl border border-black/10 bg-white/90 px-4 py-2.5 text-sm outline-none ring-0 transition focus:border-black/20 focus:ring-2 focus:ring-black/5"
                   placeholder="e.g., 20"
                 />
               </label>
@@ -184,7 +184,7 @@ export default function AdminProductsPage() {
                   type="checkbox"
                   checked={form.isActive}
                   onChange={(e) => setForm((p) => ({ ...p, isActive: e.target.checked }))}
-                  className="h-4 w-4 rounded border-black/20 text-black/90 focus:ring-black/10"
+                  className="text-black/60 h-4 w-4 rounded border-black/20 text-black/90 focus:ring-black/10"
                 />
                 <span className="text-sm font-medium text-black/80">Active (visible on catalog)</span>
               </label>
@@ -197,7 +197,7 @@ export default function AdminProductsPage() {
                 rows={3}
                 value={form.images}
                 onChange={(e) => setForm((p) => ({ ...p, images: e.target.value }))}
-                className="mt-1 w-full resize-none rounded-xl border border-black/10 bg-white/90 px-4 py-2.5 text-sm outline-none ring-0 transition focus:border-black/20 focus:ring-2 focus:ring-black/5"
+                className="text-black/60 mt-1 w-full resize-none rounded-xl border border-black/10 bg-white/90 px-4 py-2.5 text-sm outline-none ring-0 transition focus:border-black/20 focus:ring-2 focus:ring-black/5"
                 placeholder="Paste one URL per line (or comma-separated)."
               />
               {imagesPreview.length ? (
