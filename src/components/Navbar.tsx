@@ -13,20 +13,15 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-50 border-b border-black/5 bg-white/70 backdrop-blur">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-3">
+          
           <Link
             href="/"
-            className="text-base font-semibold tracking-tight text-black transition hover:opacity-80"
+            className="text-3xl font-semibold tracking-widest font-cursive text-black transition hover:opacity-80"
           >
             Shopping
           </Link>
 
           <nav className="flex items-center gap-5">
-            <Link
-              href="/admin/products"
-              className="text-sm font-medium text-black/70 transition hover:text-black"
-            >
-              Admin
-            </Link>
 
             <button
               type="button"

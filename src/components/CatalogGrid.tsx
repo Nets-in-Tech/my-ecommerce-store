@@ -62,7 +62,7 @@ export default function CatalogGrid({ products }: CatalogGridProps) {
               <div className="flex flex-col gap-3 p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h2 className="line-clamp-2 text-base font-semibold tracking-tight">
+                    <h2 className="text-black line-clamp-2 text-base font-semibold tracking-tight">
                       {p.name}
                     </h2>
                     <p className="mt-1 line-clamp-2 text-sm text-black/60">

@@ -53,7 +53,7 @@ export default async function ProductDetailPage({
     <div className="flex-1 bg-zinc-50">
       <main className="mx-auto w-full max-w-7xl px-4 py-10">
         <div className="grid grid-cols-1 gap-8 rounded-3xl border border-black/5 bg-white/70 p-6 shadow-sm backdrop-blur md:grid-cols-2 md:p-8">
-          <div className="relative overflow-hidden rounded-2xl bg-zinc-100">
+          <div className="aspect-[4/3] relative overflow-hidden rounded-2xl bg-zinc-100">
             {img ? (
               <Image
                 src={img}
@@ -93,10 +93,6 @@ export default async function ProductDetailPage({
 
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
               <AddToCartButton product={serializedProduct} />
-            </div>
-
-            <div className="mt-2 text-xs text-black/50">
-              Secure checkout later — cart is stored in your browser session.
             </div>
           </section>
         </div>

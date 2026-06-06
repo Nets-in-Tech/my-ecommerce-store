@@ -20,7 +20,7 @@ export default async function Home() {
       <main className="mx-auto w-full max-w-7xl px-4 pb-16 pt-10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight">Premium catalog</h1>
+            <h1 className="text-3xl text-black font-semibold tracking-tight">Your Desired Items</h1>
             <p className="mt-2 text-sm text-black/60">
               Curated picks available now — updated automatically.
             </p>
