@@ -30,6 +30,31 @@ const CartContext = createContext<CartContextValue | null>(null);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
 
+  // Hydrate cart from localStorage so cart survives hard refreshes.
+  // localStorage schema is the same CartItem shape we keep in state.
+  React.useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("shopping_cart");
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as CartItem[];
+      if (!Array.isArray(parsed)) return;
+      // Defer state update to avoid cascading renders warnings.
+      window.queueMicrotask(() => setItems(parsed));
+    } catch {
+      // ignore corrupt localStorage
+    }
+  }, []);
+
+  // Persist cart to localStorage on every change.
+  React.useEffect(() => {
+    try {
+      window.localStorage.setItem("shopping_cart", JSON.stringify(items));
+    } catch {
+      // ignore write failures
+    }
+  }, [items]);
+
+
   function addToCart(product: CartCatalogItem) {
     setItems((prev) => {
       const existing = prev.find((x) => x.product.id === product.id);
@@ -50,7 +75,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   function clearCart() {
     setItems([]);
+    try {
+window.localStorage.removeItem("shopping_cart");
+    } catch {
+      // ignore
+    }
   }
+
 
   const totalItems = useMemo(() => {
     // Required: reduce() counter loop

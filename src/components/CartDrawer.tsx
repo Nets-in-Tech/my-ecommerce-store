@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState } from "react";
+
 import { useCart } from "@/context/CartContext";
 import type { CartCatalogItem } from "@/context/CartContext";
 
@@ -34,7 +36,7 @@ function normalizePriceToNumber(value: unknown): number {
 
 export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const { items, addToCart, removeFromCart } = useCart();
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [isProcessing] = useState(false);
 
   const subtotal = useMemo(() => {
     return items.reduce((acc, item) => {
@@ -189,18 +191,22 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               </div>
             </div>
 
-            <button
-              type="button"
-              disabled={!items.length}
-              className="mt-4 w-full rounded-2xl bg-black px-4 py-3 text-sm font-semibold text-white transition hover:bg-black/90 disabled:cursor-not-allowed disabled:opacity-60"
-              onClick={() => {
-                if (!items.length) return;
-                // Checkout is out of scope for this task.
+            {/* Navigate to the real checkout page (client-side) */}
+            <Link
+              href="/checkout"
+              aria-disabled={!items.length}
+              onClick={(e) => {
+                if (!items.length) e.preventDefault();
                 onClose();
               }}
+              className={`mt-4 w-full rounded-2xl px-4 py-3 text-center text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                items.length
+                  ? "bg-black text-white hover:bg-black/90"
+                  : "bg-black/70 text-white/80"
+              }`}
             >
               Proceed to Checkout
-            </button>
+            </Link>
           </div>
         </div>
       </aside>

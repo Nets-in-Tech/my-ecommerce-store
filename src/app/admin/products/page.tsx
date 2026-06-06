@@ -97,12 +97,28 @@ export default function AdminProductsPage() {
   return (
     <main className="flex-1 px-4 py-10">
       <div className="mx-auto w-full max-w-3xl">
-        <div className="mb-7">
-          <h1 className="text-3xl font-semibold tracking-tight">Create product</h1>
-          <p className="mt-2 text-sm text-black/60">
-            Add a new item to your catalog. Image URLs are validated on the server.
-          </p>
+        <div className="mb-7 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight">Create product</h1>
+            <p className="mt-2 text-sm text-black/60">
+              Add a new item to your catalog. Image URLs are validated on the server.
+            </p>
+          </div>
+
+          <form
+            action="/api/admin/logout"
+            method="POST"
+            className="pt-1"
+          >
+            <button
+              type="submit"
+              className="text-sm font-medium text-black/70 transition hover:text-black"
+            >
+              Logout
+            </button>
+          </form>
         </div>
+
 
         <div className="rounded-2xl border border-black/5 bg-white/70 p-6 shadow-sm backdrop-blur">
           <form onSubmit={onSubmit} className="space-y-5">
